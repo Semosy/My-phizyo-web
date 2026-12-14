@@ -1,0 +1,11 @@
+.dp-pulse{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;height:24px;pointer-events:none;z-index:60;opacity:0;color:var(--accent,#c2654a)}
+.dp-pulse svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:28 100;stroke-dashoffset:28}
+[dir=rtl] .dp-pulse{transform:scaleX(-1)}
+.fx-on .dp-pulse.go{animation:dp-show .9s ease-out}
+.fx-on .dp-pulse.go path{animation:dp-run .9s ease-in-out}
+@keyframes dp-show{10%,80%{opacity:1}}
+@keyframes dp-run{to{stroke-dashoffset:-100}}
+@media (hover:hover){
+.fx-on :is(.kv,.list-row,.tr-row,.detail-section,.set-row):hover{background-image:radial-gradient(220px circle at var(--dx,50%) var(--dy,50%),color-mix(in srgb,var(--accent,#c2654a) 12%,transparent),transparent 70%)}
+}
+@media print{.dp-pulse{display:none}}

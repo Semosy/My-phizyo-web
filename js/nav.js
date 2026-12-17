@@ -181,7 +181,7 @@ function render() {
   histSig = sig;
   lastPage = page;
   const useSaved = restoring || TOP.includes(page);
-  const draw = () => {
+  const paint = () => {
     normalizePage();
     const app = $("#app");
     app.classList.remove("page-enter");
@@ -208,6 +208,14 @@ function render() {
       }, 60);
     }
     if (page === "settings") fillUsage();
+  };
+  const draw = () => {
+    try {
+      paint();
+    } catch (e) {
+      if (typeof phzPageFail === "function") phzPageFail(e);
+      else throw e;
+    }
   };
   if (changed && !first && vtOK() && !skipVT) {
     try {

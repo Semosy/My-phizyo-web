@@ -1,0 +1,32 @@
+@layer overrides{
+  .hx-sw{position:fixed;inset-block-start:0;inset-inline-start:-40px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+  .rc-screen{display:grid;justify-items:center;gap:var(--sp-3);text-align:center;padding:var(--sp-8) var(--pad);max-width:420px;margin:12vh auto 0}
+  .rc-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:var(--r-round);background:var(--accent-soft);color:var(--accent)}
+  .rc-title{margin:var(--sp-2) 0 0;font-size:var(--fs-2xl);color:var(--ink)}
+  .rc-body{margin:0;color:var(--muted);font-size:var(--fs-base);line-height:1.6}
+  .rc-actions{display:grid;gap:var(--sp-2h);width:100%;margin-top:var(--sp-3)}
+  .modal-backdrop[aria-busy=true] [data-ok]{opacity:.6;pointer-events:none}
+  .modal-backdrop.is-leaving{pointer-events:none}
+  @keyframes ph-fade-out{to{opacity:0}}
+  @keyframes ph-sheet-out{to{opacity:0;transform:translate3d(0,36px,0)}}
+  @keyframes ph-pop-out{to{opacity:0;transform:scale(.94)}}
+  @keyframes ph-shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+  @keyframes ph-ico-in{from{opacity:0;transform:scale(.5) rotate(-24deg)}to{opacity:1;transform:none}}
+  @keyframes ph-rise-in{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+  @keyframes ph-tick{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+  .fx-on .modal-backdrop.is-leaving::backdrop{animation:ph-fade-out 180ms ease-in both}
+  .fx-on .modal-backdrop.is-leaving .modal.is-sheet,.fx-on .modal-backdrop.is-leaving .modal.is-page{animation:ph-sheet-out 190ms var(--ease-out) both}
+  .fx-on .modal-backdrop.is-leaving .modal:not(.is-sheet):not(.is-page){animation:ph-pop-out 160ms ease-in both}
+  .fx-on .field [aria-invalid=true]{animation:ph-shake 380ms var(--ease-out)}
+  .fx-on .rc-ico{animation:ph-ico-in var(--dur-enter) var(--ease-spring) both}
+  .fx-on .rc-title{animation:ph-rise-in var(--dur-enter) var(--ease-out) 80ms both}
+  .fx-on .rc-body{animation:ph-rise-in var(--dur-enter) var(--ease-out) 150ms both}
+  .fx-on .rc-actions{animation:ph-rise-in var(--dur-enter) var(--ease-out) 220ms both}
+  .fx-on input[type=checkbox]:checked,.fx-on input[type=radio]:checked{animation:ph-tick 260ms var(--ease-spring)}
+  .fx-on .toast-ico{animation:ph-ico-in var(--dur-slow) var(--ease-spring) 80ms both}
+  .fx-on .tr-row:active,.fx-on .pr-row:active,.fx-on .tl-row:active,.fx-on .set-row:active{transform:scale(.985);transition-duration:60ms}
+  .fx-on :is(.btn,.tb-btn,.fnav-item,.fab,.pg-save,.tab,.chip,.cf-chip):focus-visible{transition:box-shadow var(--dur-base) var(--ease-out)}
+  @media(prefers-reduced-motion:reduce){
+    .modal-backdrop.is-leaving,.rc-ico,.rc-title,.rc-body,.rc-actions{animation:none}
+  }
+}

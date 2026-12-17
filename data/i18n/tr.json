@@ -1217,5 +1217,12 @@
  "id.dlgNote": "Bu web sitesine hızlıca erişebilmeniz için Ana Ekranınıza bir simge eklenecek.",
  "id.pause": "Duraklat",
  "id.play": "Oynat",
- "id.label": "Uygulamanın iPhone’a kurulumunun animasyonlu gösterimi"
+ "id.label": "Uygulamanın iPhone’a kurulumunun animasyonlu gösterimi",
+ "rc.title": "Bu sayfa gösterilemedi",
+ "rc.body": "Sayfa gösterilirken beklenmeyen bir hata oluştu. Verileriniz güvende ve değişmedi.",
+ "rc.retry": "Tekrar dene",
+ "rc.home": "Ana sayfaya dön",
+ "rc.report": "Hata raporunu kopyala",
+ "rc.copied": "Rapor kopyalandı",
+ "rc.safe": "Güvenli Mod"
 }

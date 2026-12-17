@@ -1255,5 +1255,12 @@
  "id.dlgNote": "An icon will be added to your Home Screen so you can quickly access this website.",
  "id.pause": "Pause",
  "id.play": "Play",
- "id.label": "Animated demo of installing the app on iPhone"
+ "id.label": "Animated demo of installing the app on iPhone",
+ "rc.title": "This page couldn’t be shown",
+ "rc.body": "An unexpected error occurred while showing this page. Your data is safe and unchanged.",
+ "rc.retry": "Try again",
+ "rc.home": "Back to Home",
+ "rc.report": "Copy error report",
+ "rc.copied": "Report copied",
+ "rc.safe": "Safe Mode"
 }

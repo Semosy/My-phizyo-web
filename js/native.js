@@ -1,12 +1,32 @@
 (function() {
   const d = document.documentElement, reduce = () => d.dataset.motion === "reduce" || d.dataset.motion !== "full" && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let hx = null;
+  const iosTick = () => {
+    if (!d.classList.contains("is-ios")) return;
+    try {
+      if (!hx || !hx.isConnected) {
+        hx = document.createElement("label");
+        hx.className = "hx-sw";
+        hx.setAttribute("aria-hidden", "true");
+        hx.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+        document.body.append(hx);
+      }
+      hx.click();
+    } catch {
+    }
+  };
   const buzz = (ms) => {
-    if (reduce() || !navigator.vibrate) return;
+    if (reduce()) return;
+    if (!navigator.vibrate) {
+      iosTick();
+      return;
+    }
     try {
       navigator.vibrate(ms);
     } catch {
     }
   };
+  window.phzHaptic = () => buzz(8);
   const HAPTIC = ".btn,.tb-btn,.fnav-item,.fab,.hm-more,.hm-log,.seg button,.swatch,.am-item,.sheet-item,.tab,.toast-btn,.pg-save";
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse") return;

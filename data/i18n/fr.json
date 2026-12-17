@@ -130,5 +130,12 @@
  "id.dlgNote": "Une icône sera ajoutée à votre écran d’accueil pour accéder rapidement à ce site.",
  "id.pause": "Pause",
  "id.play": "Lecture",
- "id.label": "Démonstration animée de l’installation sur iPhone"
+ "id.label": "Démonstration animée de l’installation sur iPhone",
+ "rc.title": "Impossible d’afficher cette page",
+ "rc.body": "Une erreur inattendue s’est produite. Vos données sont en sécurité et n’ont pas changé.",
+ "rc.retry": "Réessayer",
+ "rc.home": "Retour à l’accueil",
+ "rc.report": "Copier le rapport d’erreur",
+ "rc.copied": "Rapport copié",
+ "rc.safe": "Mode sans échec"
 }

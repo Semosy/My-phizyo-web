@@ -130,5 +130,12 @@
  "id.dlgNote": "Se añadirá un icono a tu pantalla de inicio para acceder rápidamente a este sitio.",
  "id.pause": "Pausa",
  "id.play": "Reproducir",
- "id.label": "Demostración animada de la instalación en iPhone"
+ "id.label": "Demostración animada de la instalación en iPhone",
+ "rc.title": "No se pudo mostrar esta página",
+ "rc.body": "Ocurrió un error inesperado al mostrar la página. Tus datos están a salvo y sin cambios.",
+ "rc.retry": "Reintentar",
+ "rc.home": "Volver al inicio",
+ "rc.report": "Copiar informe de error",
+ "rc.copied": "Informe copiado",
+ "rc.safe": "Modo seguro"
 }

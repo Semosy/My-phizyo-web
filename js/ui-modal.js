@@ -45,7 +45,7 @@ function openModal(title, body, o = {}) {
       return;
     }
     const ok = e.target.closest("[data-ok]");
-    if (ok && m.onSave) m.onSave(m);
+    if (ok && m.onSave) runSave(m);
   });
   el.addEventListener("cancel", (e) => {
     e.preventDefault();
@@ -63,6 +63,38 @@ function openModal(title, body, o = {}) {
   if (page && matchMedia("(pointer:coarse)").matches) m.box.focus({ preventScroll: true });
   else first.focus();
   return m;
+}
+function saveFailed(x) {
+  if (window.phzNote) window.phzNote("save", x && x.message);
+  try {
+    toast(t("err.runtime"));
+  } catch {
+  }
+}
+function runSave(m) {
+  if (!m.onSave || m.saving) return;
+  const n = performance.now();
+  if (m.lastSave && n - m.lastSave < 450) return;
+  m.lastSave = n;
+  let r;
+  try {
+    r = m.onSave(m);
+  } catch (x) {
+    saveFailed(x);
+    return;
+  }
+  if (!r || typeof r.then !== "function") return;
+  m.saving = true;
+  m.el.setAttribute("aria-busy", "true");
+  const free = () => {
+    clearTimeout(guard);
+    m.saving = false;
+    m.el.removeAttribute("aria-busy");
+  }, guard = setTimeout(free, 30000);
+  r.then(free, (x) => {
+    free();
+    saveFailed(x);
+  });
 }
 function swipeDismiss(m) {
   const head = m.el.querySelector(".modal-head"), box = m.box;
@@ -126,26 +158,44 @@ function closeModal(m, fromPop) {
   if (i < 0) return;
   modalStack.splice(i, 1);
   if (m.tok) ovClose(m.tok, !!fromPop);
-  try {
-    m.el.close();
-  } catch {
+  const depth = modalStack.length;
+  const cleanup = () => {
+    try {
+      m.el.close();
+    } catch {
+    }
+    m.el.remove();
+  };
+  const restore = () => {
+    const top = modalStack[modalStack.length - 1], back = m.opener;
+    if (top) {
+      const f = focusables(top.el)[0];
+      (f || top.box).focus();
+    } else if (back && back.isConnected) back.focus();
+    if (typeof updateSafePoint === "function") updateSafePoint();
+  };
+  const animate = document.documentElement.classList.contains("fx-on") && m.el.isConnected && !m.box.style.transform && !fromPop;
+  if (!animate) {
+    cleanup();
+    syncInert();
+    if (m.onClose) m.onClose();
+    restore();
+    return;
   }
-  m.el.remove();
+  m.el.classList.add("is-leaving");
   syncInert();
   if (m.onClose) m.onClose();
-  const top = modalStack[modalStack.length - 1], back = m.opener;
-  if (top) {
-    const f = focusables(top.el)[0];
-    (f || top.box).focus();
-  } else if (back && back.isConnected) back.focus();
-  if (typeof updateSafePoint === "function") updateSafePoint();
+  setTimeout(() => {
+    cleanup();
+    if (modalStack.length === depth) restore();
+  }, 200);
 }
 document.addEventListener("keydown", (e) => {
   const m = modalStack[modalStack.length - 1];
   if (!m || e.key !== "Enter") return;
   if (m.onSave && e.target.tagName === "INPUT" && e.target.type !== "checkbox" && e.target.type !== "file" && m.el.contains(e.target)) {
     e.preventDefault();
-    m.onSave(m);
+    runSave(m);
   }
 });
 function confirmDialog({ title, message, ok, danger = true, icon }) {
